@@ -1,4 +1,4 @@
-namespace EventTicketingManagement.Forms
+﻿namespace EventTicketingManagement.Forms
 {
     partial class FrmPayment
     {

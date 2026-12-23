@@ -19,7 +19,10 @@ namespace EventTicketingManagement.Forms
             InitializeComponent();
         }
 
-        // TODO: Viết thêm Constructor public FrmTicket(User user) : this().
+        public FrmTicket(User user) : this()
+        {
+            // TODO: Lưu currentUser = user; khi thành viên phụ trách hoàn thiện FrmTicket.
+        }
 
         private void FrmTicket_Load(object sender, EventArgs e)
         {

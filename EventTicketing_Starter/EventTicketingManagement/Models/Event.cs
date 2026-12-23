@@ -3,18 +3,33 @@
 namespace EventTicketingManagement.Models
 {
     /// <summary>
-    /// Model đại diện cho Sự kiện (bảng dbo.Events).
+    /// Lớp đại diện cho một Sự kiện (concert, hội thảo, lễ hội...).
+    /// Ánh xạ với bảng dbo.Events trong SQL Server.
     /// </summary>
     public class Event
     {
-        // TODO: Khai báo EventID (int).
-        // TODO: Khai báo EventName (string).
-        // TODO: Khai báo Location (string).
-        // TODO: Khai báo StartDate (DateTime).
-        // TODO: Khai báo Description (string).
-        // TODO: Khai báo Status (string: Upcoming / Ongoing / Completed / Cancelled).
+        public int EventID { get; set; }
+        public string EventName { get; set; }
+        public string Location { get; set; }
+        public DateTime StartDate { get; set; }
+        public string Description { get; set; }
+        public string Status { get; set; }
 
-        // TODO: Viết Constructor mặc định Event().
-        // TODO: Ghi đè override string ToString() để hiển thị đẹp trong ComboBox.
+        public Event()
+        {
+            EventName = "";
+            Location = "";
+            StartDate = DateTime.Now;
+            Description = "";
+            Status = "Upcoming";
+        }
+
+        /// <summary>
+        /// Ghi đè ToString() để hiển thị dễ đọc khi đưa object Event vào ComboBox.
+        /// </summary>
+        public override string ToString()
+        {
+            return EventName + " (" + StartDate.ToString("dd/MM/yyyy") + " - " + Status + ")";
+        }
     }
 }

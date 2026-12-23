@@ -1,18 +1,27 @@
 ﻿namespace EventTicketingManagement.Models
 {
     /// <summary>
-    /// Model đại diện cho Chi tiết đơn hàng (bảng dbo.OrderDetails).
+    /// Lớp đại diện cho từng dòng Chi tiết đơn hàng.
+    /// Ánh xạ với bảng dbo.OrderDetails trong SQL Server.
     /// </summary>
     public class OrderDetail
     {
-        // TODO: Khai báo OrderDetailID (int).
-        // TODO: Khai báo OrderID (int).
-        // TODO: Khai báo TicketTypeID (int).
-        // TODO: Khai báo Quantity (int).
-        // TODO: Khai báo UnitPrice (decimal).
-        // TODO: Khai báo SubTotal (decimal).
+        public int OrderDetailID { get; set; }
+        public int OrderID { get; set; }
+        public int TicketTypeID { get; set; }
+        public int Quantity { get; set; }
+        public decimal UnitPrice { get; set; }
+        public decimal SubTotal { get; set; }
 
-        // TODO: Khai báo thuộc tính phụ hiển thị giỏ vé/chi tiết đơn: EventID, EventName, TicketName.
-        // TODO: Viết Constructor mặc định OrderDetail().
+        // Thuộc tính phụ dùng để hiển thị trên ListView giỏ hàng và chi tiết đơn
+        public int EventID { get; set; }
+        public string EventName { get; set; }
+        public string TicketName { get; set; }
+
+        public OrderDetail()
+        {
+            EventName = "";
+            TicketName = "";
+        }
     }
 }

@@ -1,4 +1,4 @@
-IF COL_LENGTH('dbo.Orders','DiscountAmount') IS NULL
+﻿IF COL_LENGTH('dbo.Orders','DiscountAmount') IS NULL
     ALTER TABLE dbo.Orders ADD DiscountAmount DECIMAL(18,2) NOT NULL CONSTRAINT DF_Orders_DiscountAmount DEFAULT 0;
 IF COL_LENGTH('dbo.Payments','GatewayCreateDate') IS NULL
     ALTER TABLE dbo.Payments ADD GatewayCreateDate VARCHAR(14) NULL;
