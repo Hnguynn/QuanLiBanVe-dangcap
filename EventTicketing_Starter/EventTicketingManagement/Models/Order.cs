@@ -3,20 +3,39 @@
 namespace EventTicketingManagement.Models
 {
     /// <summary>
-    /// Model đại diện cho Đơn đặt vé (bảng dbo.Orders).
+    /// Lop dai dien cho Don dat ve (phan thong tin chung).
+    /// Anh xa voi bang dbo.Orders trong SQL Server (da ho tro DiscountAmount cho luong VNPay giam 5%).
     /// </summary>
     public class Order
     {
-        // TODO: Khai báo OrderID (int).
-        // TODO: Khai báo OrderCode (string, ví dụ ORD0001).
-        // TODO: Khai báo CustomerID (int).
-        // TODO: Khai báo CreatedByUserID (int? - cho phép null).
-        // TODO: Khai báo CreatedDate (DateTime).
-        // TODO: Khai báo TotalAmount (decimal).
-        // TODO: Khai báo OrderStatus (string: Pending / Confirmed / Cancelled).
+        public int OrderID { get; set; }
+        public string OrderCode { get; set; }
+        public int CustomerID { get; set; }
+        public int? CreatedByUserID { get; set; }
+        public DateTime CreatedDate { get; set; }
+        public decimal TotalAmount { get; set; }
+        public decimal DiscountAmount { get; set; }
+        public string OrderStatus { get; set; }
 
-        // TODO: Khai báo thuộc tính phụ hiển thị khi JOIN: CustomerName, CustomerPhone, CreatedByName.
-        // TODO: Viết Constructor mặc định Order().
-        // TODO: Ghi đè override string ToString().
+        // Thuoc tinh phu de hien thi khi JOIN bang Customers va Users
+        public string CustomerName { get; set; }
+        public string CustomerPhone { get; set; }
+        public string CreatedByName { get; set; }
+
+        public Order()
+        {
+            OrderCode = "";
+            CreatedDate = DateTime.Now;
+            DiscountAmount = 0;
+            OrderStatus = "Pending";
+            CustomerName = "";
+            CustomerPhone = "";
+            CreatedByName = "";
+        }
+
+        public override string ToString()
+        {
+            return OrderCode + " - " + CustomerName + " (" + TotalAmount.ToString("N0") + " đ)";
+        }
     }
 }

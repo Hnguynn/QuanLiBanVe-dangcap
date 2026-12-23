@@ -7,75 +7,78 @@ using EventTicketingManagement.Services;
 namespace EventTicketingManagement.Forms
 {
     /// <summary>
-    /// Form quản lý loại vé theo sự kiện.
-    /// Sinh viên tự hoàn thiện code theo Chương 6.5 của tài liệu hướng dẫn thực hành.
+    /// Form quan ly loai ve theo su kien.
+    /// Sinh vien tu hoan thien code theo Chuong 6.5 cua tai lieu huong dan thuc hanh.
     /// </summary>
     public partial class FrmTicket : Form
     {
-        // TODO: Khai báo currentUser, eventService, ticketService và selectedTicketTypeId.
+        // TODO: Khai bao currentUser, eventService, ticketService va selectedTicketTypeId.
 
         public FrmTicket()
         {
             InitializeComponent();
         }
 
-        // TODO: Viết thêm Constructor public FrmTicket(User user) : this().
+        public FrmTicket(User user) : this()
+        {
+            // TODO: Luu currentUser = user; khi thanh vien phu trach hoan thien FrmTicket.
+        }
 
         private void FrmTicket_Load(object sender, EventArgs e)
         {
-            // TODO 1: Tạo các cột cho lsvTicket.
-            // TODO 2: Nạp danh sách sự kiện vào cbxEvent và cbxFilterEvent.
-            // TODO 3: Gọi LoadTickets() và ApplyPermissions() (Staff chỉ xem & tra cứu).
+            // TODO 1: Tao cac cot cho lsvTicket.
+            // TODO 2: Nap danh sach su kien vao cbxEvent va cbxFilterEvent.
+            // TODO 3: Goi LoadTickets() va ApplyPermissions() (Staff chi xem & tra cuu).
         }
 
         private void lsvTicket_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // TODO: Lấy object TicketType từ dòng đang chọn và hiển thị lên các ô nhập + chọn đúng sự kiện trong cbxEvent.
+            // TODO: Lay object TicketType tu dong dang chon va hien thi len cac o nhap + chon dung su kien trong cbxEvent.
         }
 
         private void txtUnitPrice_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // TODO: Chỉ cho phép nhập chữ số, phím điều khiển và tối đa 1 dấu chấm '.'.
+            // TODO: Chi cho phep nhap chu so, phim dieu khien va toi da 1 dau cham '.'.
         }
 
         private void txtTotalQuantity_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // TODO: Chỉ cho phép nhập chữ số và phím điều khiển (Backspace...).
+            // TODO: Chi cho phep nhap chu so va phim dieu khien (Backspace...).
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            // TODO 1: Lấy Event đang chọn từ cbxEvent.
-            // TODO 2: Kiểm tra giá vé (decimal.TryParse > 0) và tổng số lượng (int.TryParse > 0).
-            // TODO 3: Tạo đối tượng TicketType và gọi ticketService.Insert(t, out err).
-            // TODO 4: Tải lại LoadTickets() và xóa trắng ô nhập.
+            // TODO 1: Lay Event dang chon tu cbxEvent.
+            // TODO 2: Kiem tra gia ve (decimal.TryParse > 0) va tong so luong (int.TryParse > 0).
+            // TODO 3: Tao doi tuong TicketType va goi ticketService.Insert(t, out err).
+            // TODO 4: Tai lai LoadTickets() va xoa trang o nhap.
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            // TODO 1: Kiểm tra selectedTicketTypeId > 0, giá vé > 0, tổng SL > 0.
-            // TODO 2: Tạo đối tượng TicketType và gọi ticketService.Update(t, out err).
-            // TODO 3: Tải lại danh sách và hiện thông báo.
+            // TODO 1: Kiem tra selectedTicketTypeId > 0, gia ve > 0, tong SL > 0.
+            // TODO 2: Tao doi tuong TicketType va goi ticketService.Update(t, out err).
+            // TODO 3: Tai lai danh sach va hien thong bao.
         }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
-            // TODO: Xóa trắng các ô nhập và đặt selectedTicketTypeId = 0.
+            // TODO: Xoa trang cac o nhap va dat selectedTicketTypeId = 0.
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            // TODO: Lấy EventID từ cbxFilterEvent và gọi ticketService.Search(txtSearch.Text, filterEventId).
+            // TODO: Lay EventID tu cbxFilterEvent va goi ticketService.Search(txtSearch.Text, filterEventId).
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            // TODO: Xóa bộ lọc và gọi LoadTickets().
+            // TODO: Xoa bo loc va goi LoadTickets().
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            // TODO: Gọi this.Close();
+            // TODO: Goi this.Close();
         }
     }
 }
