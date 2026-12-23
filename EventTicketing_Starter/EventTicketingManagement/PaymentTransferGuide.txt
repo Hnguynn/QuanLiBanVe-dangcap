@@ -1,0 +1,13 @@
+Thanh toán chuyển khoản
+
+1. Chạy PaymentTransferMigration.sql trên EventTicketingDB sau khi tạo database.
+2. Trong Thanh toán, chọn đơn Pending và Ngân hàng hoặc VNPay.
+3. Ngân hàng: chọn ảnh VietQR chuyển khoản đến tài khoản, rồi tạo QR.
+   Số tiền và nội dung chuyển khoản được tạo lại theo đơn hàng.
+4. VNPay: cấu hình VnpayTmnCode, VnpayHashSecret, VnpayPaymentUrl,
+   VnpayReturnUrl trong App.config bằng thông tin merchant được cấp.
+   QR mở trang thanh toán VNPay với số tiền đã giảm 5%.
+5. Admin xác nhận chuyển khoản ngân hàng sau khi kiểm tra tiền vào. Với VNPay, nhấn Kiểm tra VNPay để truy vấn và xác minh chữ ký.
+   Ứng dụng dùng querydr theo yêu cầu, chưa có IPN. Chỉ dùng sandbox để thử.
+Không đưa HashSecret lên Git. Không dùng QR từ nguồn chưa xác minh.
+

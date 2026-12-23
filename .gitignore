@@ -1,0 +1,10 @@
+# Visual Studio / Build artifacts
+.vs/
+**/bin/
+**/obj/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+~$*.docx
+~$*.xlsx
