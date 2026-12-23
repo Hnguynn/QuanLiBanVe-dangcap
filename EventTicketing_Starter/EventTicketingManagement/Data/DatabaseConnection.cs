@@ -5,22 +5,89 @@ using System.Data.SqlClient;
 
 namespace EventTicketingManagement.Data
 {
-    /// <summary>
-    /// Class dùng chung để quản lý kết nối SQL Server bằng ADO.NET.
-    /// Sinh viên tự hoàn thiện theo Chương 5 của tài liệu hướng dẫn thực hành.
-    /// </summary>
     public static class DatabaseConnection
     {
-        // TODO 1: Viết phương thức GetConnectionString() đọc chuỗi kết nối "EventTicketingDB" từ App.config.
+        private static string GetConnectionString()
+        {
+            return ConfigurationManager.ConnectionStrings["EventTicketingDB"].ConnectionString;
+        }
 
-        // TODO 2: Viết phương thức GetConnection() trả về đối tượng SqlConnection mới.
+        public static SqlConnection GetConnection()
+        {
+            return new SqlConnection(GetConnectionString());
+        }
 
-        // TODO 3: Viết phương thức TestConnection(out string errorMessage) kiểm tra kết nối SQL Server.
+        public static bool TestConnection(out string errorMessage)
+        {
+            errorMessage = "";
+            try
+            {
+                using (SqlConnection conn = GetConnection())
+                {
+                    conn.Open();
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                errorMessage = ex.Message;
+                return false;
+            }
+        }
 
-        // TODO 4: Viết phương thức ExecuteQuery(string sql, SqlParameter[] parameters = null) trả về DataTable.
+        public static DataTable ExecuteQuery(string sql, SqlParameter[] parameters = null)
+        {
+            DataTable table = new DataTable();
+            using (SqlConnection conn = GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    if (parameters != null)
+                    {
+                        cmd.Parameters.AddRange(parameters);
+                    }
 
-        // TODO 5: Viết phương thức ExecuteNonQuery(string sql, SqlParameter[] parameters = null) trả về int (số dòng ảnh hưởng).
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                    {
+                        adapter.Fill(table);
+                    }
+                }
+            }
+            return table;
+        }
 
-        // TODO 6: Viết phương thức ExecuteScalar(string sql, SqlParameter[] parameters = null) trả về object.
+        public static int ExecuteNonQuery(string sql, SqlParameter[] parameters = null)
+        {
+            using (SqlConnection conn = GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    if (parameters != null)
+                    {
+                        cmd.Parameters.AddRange(parameters);
+                    }
+
+                    conn.Open();
+                    return cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+        public static object ExecuteScalar(string sql, SqlParameter[] parameters = null)
+        {
+            using (SqlConnection conn = GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    if (parameters != null)
+                    {
+                        cmd.Parameters.AddRange(parameters);
+                    }
+
+                    conn.Open();
+                    return cmd.ExecuteScalar();
+                }
+            }
+        }
     }
 }

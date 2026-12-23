@@ -4,74 +4,119 @@ using EventTicketingManagement.Models;
 
 namespace EventTicketingManagement.Forms
 {
-    /// <summary>
-    /// Form menu chính và phân quyền Admin / Staff.
-    /// Sinh viên tự hoàn thiện code theo Chương 6.2 của tài liệu hướng dẫn thực hành.
-    /// </summary>
     public partial class FrmMain : Form
     {
-        // TODO: Khai báo biến private User currentUser;
+        private User loggedInUser;
 
         public FrmMain()
         {
             InitializeComponent();
         }
 
-        // TODO: Viết thêm Constructor nhận đối tượng User từ FrmLogin:
-        // public FrmMain(User user) : this() { currentUser = user; }
+        public FrmMain(User user) : this()
+        {
+            loggedInUser = user;
+        }
 
         private void FrmMain_Load(object sender, EventArgs e)
         {
-            // TODO 1: Kiểm tra currentUser != null.
-            // TODO 2: Hiển thị tên, username, quyền hạn và thời gian đăng nhập lên Label và StatusStrip.
-            // TODO 3: Phân quyền: nếu !currentUser.IsAdmin() thì ẩn và khóa btnUser, btnStatistics.
+            // hien thi thong tin va phan quyen
+            if (loggedInUser == null)
+            {
+                MessageBox.Show("Chưa có thông tin đăng nhập.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
+            }
+
+            lblWelcome.Text = "Xin chào: " + loggedInUser.FullName + " (" + loggedInUser.Username + ")";
+            lblRoleInfo.Text = "Quyền: " + loggedInUser.Role;
+            lblStatusUser.Text = "Người dùng: " + loggedInUser.Username + " - Quyền: " + loggedInUser.Role;
+            lblStatusTime.Text = "Đăng nhập lúc: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+
+            if (!loggedInUser.IsAdmin())
+            {
+                btnUser.Enabled = false;
+                btnStatistics.Enabled = false;
+                btnUser.Visible = false;
+                btnStatistics.Visible = false;
+                lblPermissionNote.Text = "Chế độ Staff: không được quản lý tài khoản và thống kê.";
+            }
+            else
+            {
+                lblPermissionNote.Text = "Chế độ Admin: toàn quyền sử dụng các chức năng.";
+            }
         }
 
         private void btnEvent_Click(object sender, EventArgs e)
         {
-            // TODO: Mở FrmEvent(currentUser) bằng ShowDialog().
+            FrmEvent form = new FrmEvent(loggedInUser);
+            form.ShowDialog();
         }
 
         private void btnTicket_Click(object sender, EventArgs e)
         {
-            // TODO: Mở FrmTicket(currentUser) bằng ShowDialog().
+            FrmTicket form = new FrmTicket(loggedInUser);
+            form.ShowDialog();
         }
 
         private void btnCustomer_Click(object sender, EventArgs e)
         {
-            // TODO: Mở FrmCustomer(currentUser) bằng ShowDialog().
+            FrmCustomer form = new FrmCustomer(loggedInUser);
+            form.ShowDialog();
         }
 
         private void btnOrder_Click(object sender, EventArgs e)
         {
-            // TODO: Mở FrmOrder(currentUser) bằng ShowDialog().
+            FrmOrder form = new FrmOrder(loggedInUser);
+            form.ShowDialog();
         }
 
         private void btnPayment_Click(object sender, EventArgs e)
         {
-            // TODO: Mở FrmPayment(currentUser) bằng ShowDialog().
+            FrmPayment form = new FrmPayment(loggedInUser);
+            form.ShowDialog();
         }
 
         private void btnStatistics_Click(object sender, EventArgs e)
         {
-            // TODO 1: Kiểm tra quyền Admin.
-            // TODO 2: Mở FrmStatistics(currentUser) bằng ShowDialog().
+            // chi admin duoc xem thong ke
+            if (!loggedInUser.IsAdmin())
+            {
+                MessageBox.Show("Chỉ Admin mới được xem thống kê.", "Không đủ quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            FrmStatistics form = new FrmStatistics(loggedInUser);
+            form.ShowDialog();
         }
 
         private void btnUser_Click(object sender, EventArgs e)
         {
-            // TODO 1: Kiểm tra quyền Admin.
-            // TODO 2: Mở FrmUser(currentUser) bằng ShowDialog().
+            // chi admin duoc quan ly tai khoan
+            if (!loggedInUser.IsAdmin())
+            {
+                MessageBox.Show("Chỉ Admin mới được quản lý tài khoản.", "Không đủ quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            FrmUser form = new FrmUser(loggedInUser);
+            form.ShowDialog();
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            // TODO: Hỏi xác nhận, gán this.DialogResult = DialogResult.Retry; rồi gọi this.Close().
+            if (MessageBox.Show("Bạn có muốn đăng xuất?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                this.DialogResult = DialogResult.Retry;
+                this.Close();
+            }
         }
 
         private void btnExit_Click(object sender, EventArgs e)
         {
-            // TODO: Hỏi xác nhận, gán this.DialogResult = DialogResult.OK; rồi gọi this.Close().
+            if (MessageBox.Show("Bạn có muốn thoát chương trình?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
         }
     }
 }

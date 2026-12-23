@@ -5,13 +5,31 @@
 -- ============================================================================
 
 -- 1. CREATE DATABASE
--- TODO: Kiểm tra nếu chưa có EventTicketingDB thì tạo mới Database EventTicketingDB.
--- TODO: Sử dụng lệnh USE EventTicketingDB;
+-- tao database neu chua co
+IF DB_ID(N'EventTicketingDB') IS NULL
+BEGIN
+    CREATE DATABASE EventTicketingDB;
+END
+GO
 
+USE EventTicketingDB;
+GO
 
 -- 2. CREATE TABLE Users
--- TODO: Tạo bảng dbo.Users với các cột:
---       UserID (PK, IDENTITY), Username (UNIQUE), Password, FullName, Role (CHECK Admin/Staff), IsActive, CreatedDate.
+-- tao bang users
+IF OBJECT_ID(N'dbo.Users', N'U') IS NOT NULL DROP TABLE dbo.Users;
+CREATE TABLE dbo.Users
+(
+    UserID      INT IDENTITY(1,1) PRIMARY KEY,
+    Username    NVARCHAR(50)  NOT NULL UNIQUE,
+    Password    NVARCHAR(100) NOT NULL,
+    FullName    NVARCHAR(100) NOT NULL,
+    Role        NVARCHAR(20)  NOT NULL,
+    IsActive    BIT           NOT NULL DEFAULT 1,
+    CreatedDate DATETIME      NOT NULL DEFAULT GETDATE(),
+    CONSTRAINT CK_Users_Role CHECK (Role IN (N'Admin', N'Staff'))
+);
+GO
 
 
 -- 3. CREATE TABLE Events
@@ -51,5 +69,10 @@
 
 
 -- 9. INSERT SAMPLE DATA
--- TODO: Thêm dữ liệu mẫu cho bảng Users (admin/staff), Events, TicketTypes, Customers, Orders, OrderDetails, Payments.
--- TODO: Viết câu lệnh SELECT kiểm tra lại dữ liệu tiếng Việt và số lượng dòng của 7 bảng.
+-- them tai khoan mau
+INSERT INTO dbo.Users (Username, Password, FullName, Role, IsActive, CreatedDate)
+VALUES
+    (N'admin',  N'123456', N'Quản trị viên Hệ thống', N'Admin', 1, GETDATE()),
+    (N'staff',  N'123456', N'Nguyễn Văn Nhân Viên',   N'Staff', 1, GETDATE()),
+    (N'staff2', N'123456', N'Trần Thị Bán Vé',        N'Staff', 1, GETDATE());
+GO
