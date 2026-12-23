@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -234,7 +234,7 @@ namespace EventTicketingManagement.Services
         /// <summary>
         /// PHƯƠNG THỨC 2: Kiểm tra thanh toán thông qua HTTP API (async/await để không làm treo giao diện WinForms).
         /// Tham số demoScenario (chỉ dùng khi useDemoMode = true):
-        /// "SUCCESS", "FAILED", "PENDING", "AMOUNT_MISMATCH", "INVALID_JSON"
+        /// "SUCCESS", "FAILED", "PENDING", "INVALID_JSON"
         /// </summary>
         public async Task<PaymentCheckResult> CheckAndProcessApiPaymentAsync(int orderId, bool useDemoMode, string demoScenario)
         {
@@ -408,13 +408,6 @@ namespace EventTicketingManagement.Services
                 fake.amount = order.TotalAmount;
                 fake.transactionId = "TXN-FAIL-" + order.OrderCode;
                 fake.message = "Payment failed (Demo Mode)";
-            }
-            else if (mode == "AMOUNT_MISMATCH")
-            {
-                fake.status = "SUCCESS";
-                fake.amount = Math.Max(0, order.TotalAmount - 100000);
-                fake.transactionId = "TXN-BAD-" + order.OrderCode;
-                fake.message = "Amount mismatch test (Demo Mode)";
             }
             else if (mode == "ORDER_MISMATCH")
             {
@@ -610,3 +603,4 @@ namespace EventTicketingManagement.Services
         }
     }
 }
+

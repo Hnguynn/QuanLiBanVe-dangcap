@@ -16,3 +16,26 @@ c:\Users\Asus\Desktop\Ticket System\EventTicketingManagement\obj\Debug\EventTick
 c:\Users\Asus\Desktop\Ticket System\EventTicketingManagement\obj\Debug\EventTicketingManagement.csproj.CoreCompileInputs.cache
 c:\Users\Asus\Desktop\Ticket System\EventTicketingManagement\obj\Debug\EventTicketingManagement.exe
 c:\Users\Asus\Desktop\Ticket System\EventTicketingManagement\obj\Debug\EventTicketingManagement.pdb
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\bin\Debug\EventTicketingManagement.exe.config
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\bin\Debug\EventTicketingManagement.exe
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\bin\Debug\EventTicketingManagement.pdb
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.csproj.AssemblyReference.cache
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Forms.FrmCustomer.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Forms.FrmEvent.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Forms.FrmLogin.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Forms.FrmMain.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Forms.FrmOrder.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Forms.FrmPayment.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Forms.FrmStatistics.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Forms.FrmTicket.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Forms.FrmUser.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.Properties.Resources.resources
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.csproj.GenerateResource.cache
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.csproj.CoreCompileInputs.cache
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.exe
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTicketingManagement.pdb
+C:\Users\Admin\Documents\Codex\2026-12-23\c\work\build\EventTicketingManagement.exe.config
+C:\Users\Admin\Documents\Codex\2026-12-23\c\work\build\EventTicketingManagement.exe
+C:\Users\Admin\Documents\Codex\2026-12-23\c\work\build\EventTicketingManagement.pdb
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\obj\Debug\EventTic.31DDF0EA.Up2Date
+D:\source\QuanLiBanVe-dangcap\EventTicketingManagement\bin\Debug\zxing.dll

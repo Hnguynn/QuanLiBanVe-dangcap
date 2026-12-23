@@ -22,18 +22,10 @@ namespace EventTicketingManagement.Data
             return settings.ConnectionString;
         }
 
-        /// <summary>
-        /// Tạo mới một đối tượng SqlConnection (chưa mở).
-        /// Luôn dùng kèm câu lệnh using(...) { } để tự động đóng kết nối khi xong.
-        /// </summary>
         public static SqlConnection GetConnection()
         {
             return new SqlConnection(GetConnectionString());
         }
-
-        /// <summary>
-        /// Kiểm tra xem chương trình có kết nối được tới SQL Server hay không.
-        /// </summary>
         public static bool TestConnection(out string errorMessage)
         {
             errorMessage = "";
@@ -52,10 +44,6 @@ namespace EventTicketingManagement.Data
             }
         }
 
-        /// <summary>
-        /// Thực thi câu lệnh SELECT và trả về kết quả dưới dạng DataTable (dùng SqlDataAdapter).
-        /// Luôn truyền tham số qua SqlParameter[] để tránh lỗi SQL Injection.
-        /// </summary>
         public static DataTable ExecuteQuery(string sql, SqlParameter[] parameters = null)
         {
             DataTable table = new DataTable();

@@ -1,7 +1,36 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Asus\\Desktop\\Ticket System\\",
-  "Documents": [],
+  "WorkspaceRootPath": "D:\\source\\QuanLiBanVe-dangcap\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|d:\\source\\quanlibanve-dangcap\\eventticketingmanagement\\data\\databaseconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|solutionrelative:eventticketingmanagement\\data\\databaseconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|D:\\source\\QuanLiBanVe-dangcap\\eventticketingmanagement\\forms\\frmpayment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|solutionrelative:eventticketingmanagement\\forms\\frmpayment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|D:\\source\\QuanLiBanVe-dangcap\\eventticketingmanagement\\forms\\frmorder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|solutionrelative:eventticketingmanagement\\forms\\frmorder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|D:\\source\\QuanLiBanVe-dangcap\\eventticketingmanagement\\forms\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|solutionrelative:eventticketingmanagement\\forms\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|D:\\source\\QuanLiBanVe-dangcap\\eventticketingmanagement\\forms\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|solutionrelative:eventticketingmanagement\\forms\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|D:\\source\\QuanLiBanVe-dangcap\\eventticketingmanagement\\forms\\frmevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|solutionrelative:eventticketingmanagement\\forms\\frmevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|D:\\source\\QuanLiBanVe-dangcap\\eventticketingmanagement\\forms\\frmcustomer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A3D4B7C2-8E1F-4F2A-9B5C-1234567890AB}|EventTicketingManagement\\EventTicketingManagement.csproj|solutionrelative:eventticketingmanagement\\forms\\frmcustomer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +38,110 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrmPayment.cs [Design]",
+              "DocumentMoniker": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmPayment.cs",
+              "RelativeDocumentMoniker": "EventTicketingManagement\\Forms\\FrmPayment.cs",
+              "ToolTip": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmPayment.cs [Design]",
+              "RelativeToolTip": "EventTicketingManagement\\Forms\\FrmPayment.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T16:34:00.488Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmOrder.cs [Design]",
+              "DocumentMoniker": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmOrder.cs",
+              "RelativeDocumentMoniker": "EventTicketingManagement\\Forms\\FrmOrder.cs",
+              "ToolTip": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmOrder.cs [Design]",
+              "RelativeToolTip": "EventTicketingManagement\\Forms\\FrmOrder.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T16:34:00.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FrmMain.cs [Design]",
+              "DocumentMoniker": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmMain.cs",
+              "RelativeDocumentMoniker": "EventTicketingManagement\\Forms\\FrmMain.cs",
+              "ToolTip": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmMain.cs [Design]",
+              "RelativeToolTip": "EventTicketingManagement\\Forms\\FrmMain.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T16:33:59.91Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FrmLogin.cs [Design]",
+              "DocumentMoniker": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmLogin.cs",
+              "RelativeDocumentMoniker": "EventTicketingManagement\\Forms\\FrmLogin.cs",
+              "ToolTip": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmLogin.cs [Design]",
+              "RelativeToolTip": "EventTicketingManagement\\Forms\\FrmLogin.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T16:33:59.584Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FrmEvent.cs [Design]",
+              "DocumentMoniker": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmEvent.cs",
+              "RelativeDocumentMoniker": "EventTicketingManagement\\Forms\\FrmEvent.cs",
+              "ToolTip": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmEvent.cs [Design]",
+              "RelativeToolTip": "EventTicketingManagement\\Forms\\FrmEvent.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T16:33:59.395Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FrmCustomer.cs [Design]",
+              "DocumentMoniker": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmCustomer.cs",
+              "RelativeDocumentMoniker": "EventTicketingManagement\\Forms\\FrmCustomer.cs",
+              "ToolTip": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Forms\\FrmCustomer.cs [Design]",
+              "RelativeToolTip": "EventTicketingManagement\\Forms\\FrmCustomer.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T16:33:59Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DatabaseConnection.cs",
+              "DocumentMoniker": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Data\\DatabaseConnection.cs",
+              "RelativeDocumentMoniker": "EventTicketingManagement\\Data\\DatabaseConnection.cs",
+              "ToolTip": "D:\\source\\QuanLiBanVe-dangcap\\EventTicketingManagement\\Data\\DatabaseConnection.cs",
+              "RelativeToolTip": "EventTicketingManagement\\Data\\DatabaseConnection.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAwwFQAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T16:33:49.682Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 1147,
           "SelectedChildIndex": -1,
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 1101,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             }
           ]
         }

@@ -1,369 +1,189 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
+using System.Drawing;
 using System.Windows.Forms;
 using EventTicketingManagement.Models;
 using EventTicketingManagement.Services;
+using ZXing;
+using ZXing.QrCode;
 
 namespace EventTicketingManagement.Forms
 {
-    /// <summary>
-    /// Form xử lý Thanh toán tiền mặt (Admin xác nhận) và Kiểm tra thanh toán qua API (HttpClient + JSON).
-    /// Hỗ trợ 2 chế độ: Demo Mode (giả lập để kiểm thử) và Real API Mode (đọc URL từ App.config).
-    /// </summary>
     public partial class FrmPayment : Form
     {
-        private User currentUser;
-        private int initialOrderId = 0;
-        private int selectedOrderId = 0;
-
-        private OrderService orderService = new OrderService();
-        private PaymentService paymentService = new PaymentService();
-
-        public FrmPayment(User user) : this(user, 0)
+        readonly User user;
+        readonly int initial;
+        readonly OrderService orders = new OrderService();
+        readonly TransferPaymentService transfers = new TransferPaymentService();
+        readonly ComboBox orderBox = new ComboBox(), method = new ComboBox();
+        readonly Label amount = new Label(), status = new Label();
+        readonly PictureBox qr = new PictureBox();
+        readonly Button upload = new Button(), prepare = new Button(), confirm = new Button(), close = new Button();
+        readonly Button testPayment = new Button();
+        readonly Label countdown = new Label(), countdownNote = new Label();
+        readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+        DateTime? qrDeadline;
+        bool restoring;
+        string uploaded;
+        public FrmPayment(User user) : this(user,0) { }
+        public FrmPayment(User user, int orderId)
         {
+            InitializeComponent(); this.user=user; initial=orderId;
+            Text="Thanh toán chuyển khoản"; ClientSize=new Size(740,530);
+            StartPosition=FormStartPosition.CenterParent;
+            Controls.Add(new Label { Text="THANH TOÁN CHUYỂN KHOẢN", Font=new Font("Segoe UI",15,FontStyle.Bold), Location=new Point(20,15), AutoSize=true });
+            AddLabel("Đơn hàng",20,65); orderBox.SetBounds(20,88,325,28); orderBox.DropDownStyle=ComboBoxStyle.DropDownList;
+            orderBox.DisplayMember="OrderCode"; Controls.Add(orderBox);
+            AddLabel("Phương thức chuyển khoản",20,130); method.SetBounds(20,153,325,28);
+            method.DropDownStyle=ComboBoxStyle.DropDownList; method.Items.AddRange(new object[]{"Ngân hàng","VNPay"}); method.SelectedIndex=0; Controls.Add(method);
+            amount.SetBounds(20,195,345,55); Controls.Add(amount);
+            upload.Text="VietQR mặc định đã gán"; upload.Enabled=false; upload.SetBounds(20,250,220,32); Controls.Add(upload);
+            prepare.Text="Tạo QR thanh toán"; prepare.SetBounds(20,292,220,34); Controls.Add(prepare);
+            confirm.Text="Admin xác nhận đã nhận tiền"; confirm.SetBounds(20,336,260,34); Controls.Add(confirm);
+            confirm.Enabled=user!=null && user.IsAdmin();
+            testPayment.Text="Giao dịch test: giả lập tiền vào";
+            testPayment.SetBounds(20,378,260,34); Controls.Add(testPayment);
+            testPayment.Enabled=user!=null && user.IsAdmin();
+            close.Text="Đóng"; close.SetBounds(20,465,100,30); Controls.Add(close);
+            qr.SetBounds(385,65,330,330); qr.SizeMode=PictureBoxSizeMode.Zoom; qr.BorderStyle=BorderStyle.FixedSingle; Controls.Add(qr);
+            countdown.SetBounds(385,399,330,22); countdown.TextAlign=ContentAlignment.MiddleCenter;
+            countdown.Font=new Font("Segoe UI",11,FontStyle.Bold); Controls.Add(countdown);
+            countdownNote.SetBounds(380,424,340,23); countdownNote.TextAlign=ContentAlignment.MiddleCenter;
+            countdownNote.Font=new Font("Segoe UI",8); countdownNote.Text="Sau 30s bạn có thể đổi phương thức thanh toán";
+            Controls.Add(countdownNote);
+            status.SetBounds(385,450,330,72); Controls.Add(status);
+            timer.Interval=250; timer.Tick+=(s,e)=>UpdateCountdown(); timer.Start();
+            FormClosed+=(s,e)=>timer.Dispose();
+            Load += (s,e)=>LoadOrders();
+            orderBox.SelectedIndexChanged += (s,e)=>{ if(!restoring) RestoreWindow(); };
+            method.SelectedIndexChanged += (s,e)=>{ if(!restoring) UpdateAmount(); };
+            upload.Click += Upload; prepare.Click += Prepare; confirm.Click += Confirm; testPayment.Click += TestPayment;
+            close.Click += (s,e)=>Close();
         }
-
-        public FrmPayment(User user, int orderIdToSelect)
-        {
-            InitializeComponent();
-            currentUser = user;
-            initialOrderId = orderIdToSelect;
-        }
-
-        private void FrmPayment_Load(object sender, EventArgs e)
-        {
-            cbxFilterStatus.Items.AddRange(new object[] { "All", "Pending", "Confirmed", "Cancelled" });
-            cbxFilterStatus.SelectedIndex = 0;
-
-            cbxDemoScenario.Items.AddRange(new object[]
-            {
-                "SUCCESS",
-                "PENDING",
-                "FAILED",
-                "AMOUNT_MISMATCH",
-                "ORDER_MISMATCH",
-                "INVALID_JSON"
-            });
-            cbxDemoScenario.SelectedIndex = 0;
-
-            // Mặc định đọc chế độ cấu hình trong App.config
-            string configMode = paymentService.GetApiMode();
-            if (string.Equals(configMode, "Real", StringComparison.OrdinalIgnoreCase))
-            {
-                rdbRealMode.Checked = true;
-            }
-            else
-            {
-                rdbDemoMode.Checked = true;
-            }
-
-            lblRealApiConfig.Text = "URL cấu hình (App.config): " + paymentService.GetApiBaseUrl() + paymentService.GetApiCheckEndpoint();
-
-            // Chỉ Admin mới được bấm xác nhận thu tiền mặt
-            if (currentUser == null || !currentUser.IsAdmin())
-            {
-                btnConfirmCash.Enabled = false;
-                lblCashNote.Text = "(Chỉ Admin mới có quyền xác nhận thu tiền mặt.)";
-            }
-            else
-            {
-                lblCashNote.Text = "(Admin xác nhận đã nhận đủ tiền mặt từ khách hàng.)";
-            }
-
-            SetupListViews();
-            LoadOrders();
-
-            if (initialOrderId > 0)
-            {
-                SelectOrderInList(initialOrderId);
-            }
-
-            UpdateModeControls();
-        }
-
-        private void SetupListViews()
-        {
-            lsvOrders.Columns.Clear();
-            lsvOrders.Columns.Add("Mã đơn", 76);
-            lsvOrders.Columns.Add("Khách hàng", 130);
-            lsvOrders.Columns.Add("Tổng tiền", 100);
-            lsvOrders.Columns.Add("Trạng thái", 85);
-
-            lsvPayments.Columns.Clear();
-            lsvPayments.Columns.Add("ID", 40);
-            lsvPayments.Columns.Add("Phương thức", 85);
-            lsvPayments.Columns.Add("Số tiền", 100);
-            lsvPayments.Columns.Add("Trạng thái", 85);
-            lsvPayments.Columns.Add("Mã GD", 110);
-            lsvPayments.Columns.Add("Ngày GD", 115);
-            lsvPayments.Columns.Add("Ghi chú", 170);
-        }
-
-        private void LoadOrders(List<Order> list = null)
+        void AddLabel(string text,int x,int y)
+        { Controls.Add(new Label { Text=text, AutoSize=true, Location=new Point(x,y) }); }
+        void LoadOrders()
         {
             try
             {
-                if (list == null)
-                {
-                    list = orderService.GetAllOrders();
-                }
-
-                lsvOrders.Items.Clear();
-                foreach (Order o in list)
-                {
-                    ListViewItem item = new ListViewItem(o.OrderCode);
-                    item.SubItems.Add(o.CustomerName);
-                    item.SubItems.Add(o.TotalAmount.ToString("N0"));
-                    item.SubItems.Add(o.OrderStatus);
-                    item.Tag = o;
-                    lsvOrders.Items.Add(item);
-                }
+                orderBox.Items.Clear();
+                foreach (Order o in orders.GetAllOrders()) if (o.OrderStatus=="Pending") orderBox.Items.Add(o);
+                for(int i=0;i<orderBox.Items.Count;i++) if (((Order)orderBox.Items[i]).OrderID==initial) { orderBox.SelectedIndex=i; break; }
+                if(orderBox.SelectedIndex<0 && orderBox.Items.Count>0) orderBox.SelectedIndex=0;
+                UpdateAmount();
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi tải danh sách đơn hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            catch(Exception ex) { status.Text=ex.Message; }
         }
-
-        private void SelectOrderInList(int orderId)
+        void UpdateCountdown()
         {
-            for (int i = 0; i < lsvOrders.Items.Count; i++)
+            if(!qrDeadline.HasValue)
             {
-                Order o = lsvOrders.Items[i].Tag as Order;
-                if (o != null && o.OrderID == orderId)
-                {
-                    lsvOrders.Items[i].Selected = true;
-                    lsvOrders.Items[i].EnsureVisible();
-                    break;
-                }
+                countdown.Text=""; countdownNote.Visible=false; method.Enabled=true; return;
             }
+            int seconds=Math.Max(0,(int)Math.Ceiling((qrDeadline.Value-DateTime.UtcNow).TotalSeconds));
+            countdown.Text="Thời gian đổi phương thức: "+(seconds/60).ToString("00")+":"+(seconds%60).ToString("00");
+            countdownNote.Visible=true;
+            method.Enabled=seconds==0;
         }
-
-        private void lsvOrders_SelectedIndexChanged(object sender, EventArgs e)
+        void RenderQr(string payload)
         {
-            if (lsvOrders.SelectedItems.Count == 0)
-            {
-                selectedOrderId = 0;
-                ClearOrderInfo();
-                return;
-            }
-
-            Order o = lsvOrders.SelectedItems[0].Tag as Order;
-            if (o == null)
-            {
-                return;
-            }
-
-            selectedOrderId = o.OrderID;
-            txtOrderCode.Text = o.OrderCode;
-            txtCustomerName.Text = o.CustomerName + " (" + o.CustomerPhone + ")";
-            txtAmount.Text = o.TotalAmount.ToString("N0") + " đ";
-            txtOrderStatus.Text = o.OrderStatus;
-
-            LoadPaymentsForOrder(o.OrderID);
+            var writer=new BarcodeWriter { Format=BarcodeFormat.QR_CODE, Options=new QrCodeEncodingOptions { Width=330, Height=330, Margin=2 } };
+            var bmp=writer.Write(payload);
+            ClearQr(); qr.Image=bmp;
         }
-
-        private void ClearOrderInfo()
+        void RestoreWindow()
         {
-            txtOrderCode.Text = "";
-            txtCustomerName.Text = "";
-            txtAmount.Text = "";
-            txtOrderStatus.Text = "";
-            lsvPayments.Items.Clear();
-        }
-
-        private void LoadPaymentsForOrder(int orderId)
-        {
+            ClearQr(); qrDeadline=null;
+            var o=orderBox.SelectedItem as Order;
             try
             {
-                List<Payment> payments = paymentService.GetPaymentsByOrderId(orderId);
-                lsvPayments.Items.Clear();
-
-                foreach (Payment p in payments)
+                var window=o==null ? null : transfers.GetQrWindow(o.OrderID);
+                if(window!=null)
                 {
-                    ListViewItem item = new ListViewItem(p.PaymentID.ToString());
-                    item.SubItems.Add(p.PaymentMethod);
-                    item.SubItems.Add(p.Amount.ToString("N0"));
-                    item.SubItems.Add(p.PaymentStatus);
-                    item.SubItems.Add(p.TransactionID);
-                    item.SubItems.Add(p.PaymentDate.ToString("dd/MM/yyyy HH:mm"));
-                    item.SubItems.Add(p.Note);
-                    lsvPayments.Items.Add(item);
+                    restoring=true;
+                    method.SelectedIndex=window.Method=="VNPay" ? 1 : 0;
+                    restoring=false;
+                    qrDeadline=window.CreatedUtc.AddSeconds(30);
+                    RenderQr(TransferPaymentService.BankQr(TransferPaymentService.DefaultBankQr,o.TotalAmount,o.OrderCode));
+                    status.Text="Quét VietQR để chuyển khoản.";
                 }
             }
-            catch (Exception ex)
+            catch(Exception ex) { status.Text=ex.Message; }
+            finally { restoring=false; UpdateAmount(); UpdateCountdown(); }
+        }
+        void ClearQr()
+        {
+            if(qr.Image!=null) { var old=qr.Image; qr.Image=null; old.Dispose(); }
+            status.Text="";
+        }
+        void UpdateAmount()
+        {
+            var o=orderBox.SelectedItem as Order;
+            bool vnp=method.SelectedIndex==1; upload.Enabled=false; confirm.Enabled=user!=null && user.IsAdmin(); confirm.Text="Admin xác nhận tiền vào ngân hàng";
+            if(o==null) { amount.Text="Không có đơn Pending."; return; }
+            amount.Text="Tổng hiện tại: "+o.TotalAmount.ToString("N0")+" đ"+Environment.NewLine+(vnp ? "VNPay giảm 5%, nhận qua VietQR ngân hàng." : "Ngân hàng: không giảm giá.");
+        }
+        void Upload(object sender, EventArgs e)
+        {
+            using(var dlg=new OpenFileDialog { Filter="Ảnh QR|*.png;*.jpg;*.jpeg;*.bmp" })
             {
-                MessageBox.Show("Lỗi tải lịch sử thanh toán: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if(dlg.ShowDialog()!=DialogResult.OK) return;
+                try
+                {
+                    using(var bmp=new Bitmap(dlg.FileName))
+                    {
+                        var result=new BarcodeReader().Decode(bmp);
+                        if(result==null || result.BarcodeFormat!=BarcodeFormat.QR_CODE) throw new Exception("Không đọc được QR.");
+                        TransferPaymentService.BankQr(result.Text,1,"TEST");
+                        uploaded=result.Text;
+                    }
+                    ClearQr(); status.Text="Đã đọc VietQR. Nhấn Tạo QR thanh toán.";
+                }
+                catch(Exception ex) { uploaded=null; MessageBox.Show(ex.Message); }
             }
         }
-
-        private void UpdateModeControls()
+        void Prepare(object sender, EventArgs e)
         {
-            cbxDemoScenario.Enabled = rdbDemoMode.Checked;
-        }
-
-        private void rdbDemoMode_CheckedChanged(object sender, EventArgs e)
-        {
-            UpdateModeControls();
-        }
-
-        private void rdbRealMode_CheckedChanged(object sender, EventArgs e)
-        {
-            UpdateModeControls();
-        }
-
-        private void btnSearch_Click(object sender, EventArgs e)
-        {
+            var o=orderBox.SelectedItem as Order;
+            if(o==null) return;
             try
             {
-                List<Order> list = orderService.SearchOrders(txtSearch.Text, cbxFilterStatus.Text);
-                LoadOrders(list);
-                ClearOrderInfo();
-                selectedOrderId = 0;
+                string payload=transfers.Prepare(o.OrderID,method.SelectedIndex==1?"VNPay":"Bank",uploaded);
+                RenderQr(payload);
+                var window=transfers.GetQrWindow(o.OrderID);
+                qrDeadline=window==null ? (DateTime?)null : window.CreatedUtc.AddSeconds(30);
+                UpdateCountdown();
+                var updated=orders.GetOrderById(o.OrderID); if(updated!=null) amount.Text="Số tiền thanh toán: "+updated.TotalAmount.ToString("N0")+" đ";
+                status.Text="Quét VietQR để chuyển khoản. Admin kiểm tra tiền vào trước khi xác nhận.";
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi tìm kiếm đơn hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            catch(Exception ex) { MessageBox.Show(ex.Message,"Không thể tạo QR"); }
         }
-
-        private void btnRefresh_Click(object sender, EventArgs e)
+        void TestPayment(object sender, EventArgs e)
         {
-            int keepId = selectedOrderId;
-            txtSearch.Clear();
-            cbxFilterStatus.SelectedIndex = 0;
-            LoadOrders();
-            if (keepId > 0)
-            {
-                SelectOrderInList(keepId);
-            }
-        }
-
-        // Phương thức 1: Admin xác nhận đã thu tiền mặt
-        private void btnConfirmCash_Click(object sender, EventArgs e)
-        {
-            if (selectedOrderId <= 0)
-            {
-                MessageBox.Show("Vui lòng chọn đơn hàng cần xác nhận thanh toán.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (MessageBox.Show("Xác nhận đã thu đủ tiền mặt cho đơn hàng " + txtOrderCode.Text + "?",
-                "Xác nhận thanh toán tiền mặt", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
-            {
-                return;
-            }
-
+            var o=orderBox.SelectedItem as Order;
+            if(o==null) { status.Text="Chọn đơn Pending để kiểm thử."; return; }
+            if(user==null || !user.IsAdmin()) return;
             try
             {
-                string message;
-                bool ok = paymentService.ConfirmCashPayment(selectedOrderId, currentUser, out message);
-                if (ok)
-                {
-                    MessageBox.Show(message, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    LoadOrders();
-                    SelectOrderInList(selectedOrderId);
-                    LoadPaymentsForOrder(selectedOrderId);
-                }
-                else
-                {
-                    MessageBox.Show(message, "Không thể xác nhận", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
+                string selected=method.SelectedIndex==1?"VNPay":"Bank";
+                transfers.ConfirmTransfer(o.OrderID,true,selected,"TEST-"+o.OrderCode,true,true);
+                status.Text="TEST thành công: đơn Confirmed, thanh toán Success. Đã hoàn tác, không chuyển tiền thật.";
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi khi xác nhận tiền mặt: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            catch(Exception ex) { status.Text="TEST: "+ex.Message; }
         }
-
-        // Phương thức 2: Gọi API kiểm tra thanh toán (async/await giúp giao diện không bị đứng khi chờ mạng)
-        private async void btnCheckApi_Click(object sender, EventArgs e)
+        void Confirm(object sender, EventArgs e)
         {
-            if (selectedOrderId <= 0)
-            {
-                MessageBox.Show("Vui lòng chọn một đơn hàng để kiểm tra thanh toán.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            bool useDemoMode = rdbDemoMode.Checked;
-            string demoScenario = cbxDemoScenario.Text;
-
-            btnCheckApi.Enabled = false;
-            lblStatus.Text = "Đang gọi API kiểm tra thanh toán...";
-
-            try
-            {
-                PaymentCheckResult result = await paymentService.CheckAndProcessApiPaymentAsync(selectedOrderId, useDemoMode, demoScenario);
-
-                txtRawJson.Text = result.RawJson;
-
-                if (result.IsSuccess)
-                {
-                    lblStatus.Text = "Kết quả API: SUCCESS - Đã xác nhận đơn hàng.";
-                    MessageBox.Show(result.Message, "Thanh toán thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    lblStatus.Text = "Kết quả API: " + result.Status;
-                    MessageBox.Show(result.Message, "Kết quả kiểm tra API", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-
-                int keepId = selectedOrderId;
-                LoadOrders();
-                SelectOrderInList(keepId);
-                LoadPaymentsForOrder(keepId);
-            }
-            catch (Exception ex)
-            {
-                lblStatus.Text = "Lỗi khi kiểm tra API.";
-                MessageBox.Show("Lỗi không mong muốn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            finally
-            {
-                btnCheckApi.Enabled = true;
-            }
-        }
-
-        private void btnCancelOrder_Click(object sender, EventArgs e)
-        {
-            if (selectedOrderId <= 0)
-            {
-                MessageBox.Show("Vui lòng chọn đơn hàng cần hủy.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (MessageBox.Show("Bạn có chắc muốn hủy đơn hàng " + txtOrderCode.Text + " và hoàn vé về kho?",
-                "Xác nhận hủy đơn", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
-            {
-                return;
-            }
-
-            try
-            {
-                string message;
-                bool ok = orderService.CancelOrder(selectedOrderId, out message);
-                if (ok)
-                {
-                    MessageBox.Show(message, "Đã hủy đơn", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    int keepId = selectedOrderId;
-                    LoadOrders();
-                    SelectOrderInList(keepId);
-                    LoadPaymentsForOrder(keepId);
-                }
-                else
-                {
-                    MessageBox.Show(message, "Không thể hủy đơn", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi khi hủy đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void btnClose_Click(object sender, EventArgs e)
-        {
-            this.Close();
+            var o=orderBox.SelectedItem as Order;
+            if(o==null) return;
+            bool admin=user!=null && user.IsAdmin();
+            if(!admin) return;
+            if(MessageBox.Show("Bạn đã kiểm tra tiền thực nhận trong tài khoản ngân hàng?","Xác nhận",MessageBoxButtons.YesNo)!=DialogResult.Yes) return;
+            try { transfers.ConfirmTransfer(o.OrderID,admin,method.SelectedIndex==1?"VNPay":"Bank",null,true); ClearQr(); qrDeadline=null; UpdateCountdown(); LoadOrders(); status.Text="Đã xác nhận chuyển khoản."; }
+            catch(Exception ex) { MessageBox.Show(ex.Message); }
         }
     }
 }
+
+
+
+
+
