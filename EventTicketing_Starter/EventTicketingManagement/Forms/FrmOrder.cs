@@ -455,6 +455,20 @@ namespace EventTicketingManagement.Forms
                 return;
             }
 
+            // Chi mo thanh toan cho don dang o trang thai Pending
+            Order selectedOrder = orderService.GetOrderById(selectedOrderId);
+            if (selectedOrder == null)
+            {
+                MessageBox.Show("Không tìm thấy đơn hàng trong cơ sở dữ liệu.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (selectedOrder.OrderStatus != "Pending")
+            {
+                MessageBox.Show("Đơn hàng " + selectedOrder.OrderCode + " đang ở trạng thái '" + selectedOrder.OrderStatus
+                    + "', chỉ có thể thanh toán đơn Pending.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
             FrmPayment f = new FrmPayment(currentUser, selectedOrderId);
             f.ShowDialog();
             LoadEventsForSale();

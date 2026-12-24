@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 using EventTicketingManagement.Models;
@@ -118,8 +118,22 @@ namespace EventTicketingManagement.Forms
         void UpdateAmount()
         {
             var o=orderBox.SelectedItem as Order;
-            bool vnp=method.SelectedIndex==1; upload.Enabled=false; confirm.Enabled=user!=null && user.IsAdmin(); confirm.Text="Admin xác nhận tiền vào ngân hàng";
-            if(o==null) { amount.Text="Không có đơn Pending."; return; }
+            bool vnp=method.SelectedIndex==1;
+            bool isAdmin=user!=null && user.IsAdmin();
+            upload.Enabled=false;
+            confirm.Text="Admin xác nhận tiền vào ngân hàng";
+            // Khoa cac nut thanh toan neu khong co don Pending nao trong ComboBox
+            if(o==null)
+            {
+                prepare.Enabled=false;
+                confirm.Enabled=false;
+                testPayment.Enabled=false;
+                amount.Text="Không có đơn Pending. Vui lòng tạo đơn mới ở mục Đặt vé.";
+                return;
+            }
+            prepare.Enabled=true;
+            confirm.Enabled=isAdmin;
+            testPayment.Enabled=isAdmin;
             amount.Text="Tổng hiện tại: "+o.TotalAmount.ToString("N0")+" đ"+Environment.NewLine+(vnp ? "VNPay giảm 5%, nhận qua VietQR ngân hàng." : "Ngân hàng: không giảm giá.");
         }
         void Upload(object sender, EventArgs e)
