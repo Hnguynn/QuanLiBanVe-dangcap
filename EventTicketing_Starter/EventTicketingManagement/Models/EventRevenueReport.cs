@@ -3,18 +3,23 @@
 namespace EventTicketingManagement.Models
 {
     /// <summary>
-    /// Model chứa một dòng thống kê doanh thu theo từng sự kiện (dùng trong FrmStatistics).
+    /// Lop chua du lieu thong ke doanh thu theo tung su kien.
+    /// Dung cho Form FrmStatistics.
     /// </summary>
     public class EventRevenueReport
     {
-        // TODO: Khai báo EventID (int).
-        // TODO: Khai báo EventName (string).
-        // TODO: Khai báo StartDate (DateTime).
-        // TODO: Khai báo Status (string).
-        // TODO: Khai báo TicketsSold (int).
-        // TODO: Khai báo TicketsRemaining (int).
-        // TODO: Khai báo Revenue (decimal).
+        public int EventID { get; set; }
+        public string EventName { get; set; }
+        public DateTime StartDate { get; set; }
+        public string Status { get; set; }
+        public int TicketsSold { get; set; }
+        public int TicketsRemaining { get; set; }
+        public decimal Revenue { get; set; }
 
-        // TODO: Viết Constructor mặc định EventRevenueReport().
+        public EventRevenueReport()
+        {
+            EventName = "";
+            Status = "";
+        }
     }
 }

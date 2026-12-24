@@ -7,12 +7,13 @@ using EventTicketingManagement.Services;
 namespace EventTicketingManagement.Forms
 {
     /// <summary>
-    /// Form quan ly thong tin khach hang.
-    /// Sinh vien tu hoan thien code theo Chuong 6.6 cua tai lieu huong dan thuc hanh.
+    /// Form quan ly thong tin khach hang (ca Admin va Staff deu duoc su dung).
     /// </summary>
     public partial class FrmCustomer : Form
     {
-        // TODO: Khai bao currentUser, customerService va selectedCustomerId.
+        private User currentUser;
+        private CustomerService customerService = new CustomerService();
+        private int selectedCustomerId = 0;
 
         public FrmCustomer()
         {
@@ -21,59 +22,187 @@ namespace EventTicketingManagement.Forms
 
         public FrmCustomer(User user) : this()
         {
-            // TODO: Luu currentUser = user; khi thanh vien phu trach hoan thien FrmCustomer.
+            currentUser = user;
         }
 
         private void FrmCustomer_Load(object sender, EventArgs e)
         {
-            // TODO 1: Tao cac cot cho lsvCustomer.
-            // TODO 2: Goi LoadCustomers() va ClearInputs().
+            SetupListView();
+            LoadCustomers();
+            ClearInputs();
+        }
+
+        private void SetupListView()
+        {
+            lsvCustomer.Columns.Clear();
+            lsvCustomer.Columns.Add("ID", 50);
+            lsvCustomer.Columns.Add("Họ tên", 190);
+            lsvCustomer.Columns.Add("Số điện thoại", 115);
+            lsvCustomer.Columns.Add("Email", 175);
+            lsvCustomer.Columns.Add("Địa chỉ", 220);
+        }
+
+        private void LoadCustomers(List<Customer> list = null)
+        {
+            try
+            {
+                if (list == null)
+                {
+                    list = customerService.GetAll();
+                }
+
+                lsvCustomer.Items.Clear();
+                foreach (Customer c in list)
+                {
+                    ListViewItem item = new ListViewItem(c.CustomerID.ToString());
+                    item.SubItems.Add(c.FullName);
+                    item.SubItems.Add(c.Phone);
+                    item.SubItems.Add(c.Email);
+                    item.SubItems.Add(c.Address);
+                    item.Tag = c;
+                    lsvCustomer.Items.Add(item);
+                }
+
+                lblTotalCount.Text = "Tổng số khách hàng: " + list.Count;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi tải danh sách khách hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ClearInputs()
+        {
+            selectedCustomerId = 0;
+            txtCustomerID.Text = "";
+            txtFullName.Text = "";
+            txtPhone.Text = "";
+            txtEmail.Text = "";
+            txtAddress.Text = "";
+            txtFullName.Focus();
         }
 
         private void lsvCustomer_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // TODO: Lay object Customer tu dong dang chon va hien thi len cac TextBox.
+            if (lsvCustomer.SelectedItems.Count == 0)
+            {
+                return;
+            }
+
+            Customer c = lsvCustomer.SelectedItems[0].Tag as Customer;
+            if (c == null)
+            {
+                return;
+            }
+
+            selectedCustomerId = c.CustomerID;
+            txtCustomerID.Text = c.CustomerID.ToString();
+            txtFullName.Text = c.FullName;
+            txtPhone.Text = c.Phone;
+            txtEmail.Text = c.Email;
+            txtAddress.Text = c.Address;
         }
 
+        // Chi cho phep nhap chu so vao o so dien thoai
         private void txtPhone_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // TODO: Chi cho phep nhap chu so va phim dieu khien.
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+            }
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            // TODO 1: Lay du lieu tu txtFullName, txtPhone, txtEmail, txtAddress.
-            // TODO 2: Tao doi tuong Customer.
-            // TODO 3: Goi customerService.Insert(c, out err) (kiem tra trong, SDT trung, Email hop le).
-            // TODO 4: Cap nhat lsvCustomer va xoa trang o nhap.
+            try
+            {
+                Customer c = new Customer();
+                c.FullName = txtFullName.Text.Trim();
+                c.Phone = txtPhone.Text.Trim();
+                c.Email = txtEmail.Text.Trim();
+                c.Address = txtAddress.Text.Trim();
+
+                string err;
+                if (customerService.Insert(c, out err))
+                {
+                    MessageBox.Show("Thêm khách hàng thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadCustomers();
+                    ClearInputs();
+                }
+                else
+                {
+                    MessageBox.Show(err, "Dữ liệu không hợp lệ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi thêm khách hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            // TODO 1: Kiem tra selectedCustomerId > 0.
-            // TODO 2: Tao doi tuong Customer voi CustomerID = selectedCustomerId.
-            // TODO 3: Goi customerService.Update(c, out err).
-            // TODO 4: Cap nhat danh sach va hien thong bao.
+            if (selectedCustomerId <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn một khách hàng trong danh sách để sửa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                Customer c = new Customer();
+                c.CustomerID = selectedCustomerId;
+                c.FullName = txtFullName.Text.Trim();
+                c.Phone = txtPhone.Text.Trim();
+                c.Email = txtEmail.Text.Trim();
+                c.Address = txtAddress.Text.Trim();
+
+                string err;
+                if (customerService.Update(c, out err))
+                {
+                    MessageBox.Show("Cập nhật thông tin khách hàng thành công.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LoadCustomers();
+                    ClearInputs();
+                }
+                else
+                {
+                    MessageBox.Show(err, "Không thể cập nhật", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi cập nhật khách hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
-            // TODO: Lam moi cac o nhap va dat selectedCustomerId = 0.
+            ClearInputs();
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            // TODO: Goi customerService.Search(txtSearch.Text) va hien thi len lsvCustomer.
+            try
+            {
+                List<Customer> list = customerService.Search(txtSearch.Text);
+                LoadCustomers(list);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tìm kiếm khách hàng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            // TODO: Xoa tu khoa tim kiem va tai lai toan bo khach hang.
+            txtSearch.Clear();
+            LoadCustomers();
+            ClearInputs();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            // TODO: Goi this.Close();
+            this.Close();
         }
     }
 }
