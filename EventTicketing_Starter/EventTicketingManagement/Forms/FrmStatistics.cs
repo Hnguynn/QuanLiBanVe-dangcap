@@ -8,11 +8,12 @@ namespace EventTicketingManagement.Forms
 {
     /// <summary>
     /// Form Thong ke doanh thu va bao cao (chi danh cho Admin).
-    /// Sinh vien tu hoan thien code theo Chuong 6.9 cua tai lieu huong dan thuc hanh.
+    /// Su dung StatisticsService voi cac cau lenh SQL COUNT, SUM, GROUP BY.
     /// </summary>
     public partial class FrmStatistics : Form
     {
-        // TODO: Khai bao currentUser va statisticsService.
+        private User currentUser;
+        private StatisticsService statisticsService = new StatisticsService();
 
         public FrmStatistics()
         {
@@ -21,24 +22,83 @@ namespace EventTicketingManagement.Forms
 
         public FrmStatistics(User user) : this()
         {
-            // TODO: Luu currentUser = user; khi thanh vien phu trach hoan thien FrmStatistics.
+            currentUser = user;
         }
 
         private void FrmStatistics_Load(object sender, EventArgs e)
         {
-            // TODO 1: Kiem tra quyen Admin (khong phai Admin thi canh bao va dong Form).
-            // TODO 2: Tao cac cot cho lsvRevenueByEvent.
-            // TODO 3: Goi LoadStatistics() de tinh toan va hien thi 6 chi so tong quan + bang doanh thu tung su kien.
+            if (currentUser == null || !currentUser.IsAdmin())
+            {
+                MessageBox.Show("Chỉ Admin mới được phép xem thống kê doanh thu.", "Không đủ quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                this.Close();
+                return;
+            }
+
+            SetupListView();
+            LoadStatistics();
+        }
+
+        private void SetupListView()
+        {
+            lsvRevenueByEvent.Columns.Clear();
+            lsvRevenueByEvent.Columns.Add("ID", 45);
+            lsvRevenueByEvent.Columns.Add("Tên sự kiện", 230);
+            lsvRevenueByEvent.Columns.Add("Ngày tổ chức", 115);
+            lsvRevenueByEvent.Columns.Add("Trạng thái", 95);
+            lsvRevenueByEvent.Columns.Add("Vé đã bán", 85);
+            lsvRevenueByEvent.Columns.Add("Vé còn lại", 85);
+            lsvRevenueByEvent.Columns.Add("Doanh thu (VNĐ)", 130);
+        }
+
+        private void LoadStatistics()
+        {
+            try
+            {
+                int totalEvents = statisticsService.GetTotalEvents();
+                int totalTicketsSold = statisticsService.GetTotalTicketsSold();
+                int totalTicketsRemaining = statisticsService.GetTotalTicketsRemaining();
+                int totalOrders = statisticsService.GetTotalOrders();
+                decimal totalRevenue = statisticsService.GetTotalSuccessfulRevenue();
+                decimal totalRefunded = statisticsService.GetTotalRefundedAmount();
+
+                lblTotalEventsVal.Text = totalEvents.ToString("N0");
+                lblTotalSoldVal.Text = totalTicketsSold.ToString("N0");
+                lblTotalRemainingVal.Text = totalTicketsRemaining.ToString("N0");
+                lblTotalOrdersVal.Text = totalOrders.ToString("N0");
+                lblTotalRevenueVal.Text = totalRevenue.ToString("N0") + " đ";
+                lblTotalRefundedVal.Text = totalRefunded.ToString("N0") + " đ";
+
+                List<EventRevenueReport> list = statisticsService.GetRevenueByEvent();
+                lsvRevenueByEvent.Items.Clear();
+
+                foreach (EventRevenueReport r in list)
+                {
+                    ListViewItem item = new ListViewItem(r.EventID.ToString());
+                    item.SubItems.Add(r.EventName);
+                    item.SubItems.Add(r.StartDate.ToString("dd/MM/yyyy"));
+                    item.SubItems.Add(r.Status);
+                    item.SubItems.Add(r.TicketsSold.ToString("N0"));
+                    item.SubItems.Add(r.TicketsRemaining.ToString("N0"));
+                    item.SubItems.Add(r.Revenue.ToString("N0"));
+                    lsvRevenueByEvent.Items.Add(item);
+                }
+
+                lblUpdatedTime.Text = "Cập nhật lần cuối: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tải thống kê: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            // TODO: Goi LoadStatistics() de cap nhat so lieu moi nhat tu SQL Server.
+            LoadStatistics();
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            // TODO: Goi this.Close();
+            this.Close();
         }
     }
 }
