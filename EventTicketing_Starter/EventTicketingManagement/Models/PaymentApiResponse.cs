@@ -1,29 +1,49 @@
 ﻿namespace EventTicketingManagement.Models
 {
     /// <summary>
-    /// Model dùng để hứng dữ liệu JSON trả về từ API kiểm tra thanh toán.
+    /// Lop dung de hung du lieu JSON tra ve tu API kiem tra thanh toan.
+    /// Ten cac thuoc tinh viet theo chuan camelCase de JavaScriptSerializer tu dong anh xa.
+    /// Vi du JSON:
+    /// {
+    ///   "orderCode": "ORD0001",
+    ///   "status": "SUCCESS",
+    ///   "amount": 14500000,
+    ///   "transactionId": "TXN001",
+    ///   "message": "Payment successful"
+    /// }
     /// </summary>
     public class PaymentApiResponse
     {
-        // TODO: Khai báo orderCode (string).
-        // TODO: Khai báo status (string).
-        // TODO: Khai báo amount (decimal?).
-        // TODO: Khai báo transactionId (string).
-        // TODO: Khai báo message (string).
+        public string orderCode { get; set; }
+        public string status { get; set; }
+        public decimal? amount { get; set; }
+        public string transactionId { get; set; }
+        public string message { get; set; }
 
-        // TODO: Viết Constructor mặc định PaymentApiResponse().
+        public PaymentApiResponse()
+        {
+            orderCode = "";
+            status = "";
+            transactionId = "";
+            message = "";
+        }
     }
 
     /// <summary>
-    /// Model gói kết quả kiểm tra thanh toán trả về cho FrmPayment.
+    /// Lop ket qua tra ve cho Form sau khi PaymentService kiem tra API xong.
     /// </summary>
     public class PaymentCheckResult
     {
-        // TODO: Khai báo IsSuccess (bool).
-        // TODO: Khai báo Status (string).
-        // TODO: Khai báo Message (string).
-        // TODO: Khai báo RawJson (string).
+        public bool IsSuccess { get; set; }
+        public string Status { get; set; }
+        public string Message { get; set; }
+        public string RawJson { get; set; }
 
-        // TODO: Viết Constructor mặc định PaymentCheckResult().
+        public PaymentCheckResult()
+        {
+            Status = "";
+            Message = "";
+            RawJson = "";
+        }
     }
 }

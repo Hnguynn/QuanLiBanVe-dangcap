@@ -7,70 +7,73 @@ using EventTicketingManagement.Services;
 namespace EventTicketingManagement.Forms
 {
     /// <summary>
-    /// Form quản lý thông tin khách hàng.
-    /// Sinh viên tự hoàn thiện code theo Chương 6.6 của tài liệu hướng dẫn thực hành.
+    /// Form quan ly thong tin khach hang.
+    /// Sinh vien tu hoan thien code theo Chuong 6.6 cua tai lieu huong dan thuc hanh.
     /// </summary>
     public partial class FrmCustomer : Form
     {
-        // TODO: Khai báo currentUser, customerService và selectedCustomerId.
+        // TODO: Khai bao currentUser, customerService va selectedCustomerId.
 
         public FrmCustomer()
         {
             InitializeComponent();
         }
 
-        // TODO: Viết thêm Constructor public FrmCustomer(User user) : this().
+        public FrmCustomer(User user) : this()
+        {
+            // TODO: Luu currentUser = user; khi thanh vien phu trach hoan thien FrmCustomer.
+        }
 
         private void FrmCustomer_Load(object sender, EventArgs e)
         {
-            // TODO 1: Tạo các cột cho lsvCustomer.
-            // TODO 2: Gọi LoadCustomers() và ClearInputs().
+            // TODO 1: Tao cac cot cho lsvCustomer.
+            // TODO 2: Goi LoadCustomers() va ClearInputs().
         }
 
         private void lsvCustomer_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // TODO: Lấy object Customer từ dòng đang chọn và hiển thị lên các TextBox.
+            // TODO: Lay object Customer tu dong dang chon va hien thi len cac TextBox.
         }
 
         private void txtPhone_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // TODO: Chỉ cho phép nhập chữ số và phím điều khiển.
+            // TODO: Chi cho phep nhap chu so va phim dieu khien.
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            // TODO 1: Lấy dữ liệu từ txtFullName, txtPhone, txtEmail, txtAddress.
-            // TODO 2: Tạo đối tượng Customer.
-            // TODO 3: Gọi customerService.Insert(c, out err) (kiểm tra trống, SĐT trùng, Email hợp lệ).
-            // TODO 4: Cập nhật lsvCustomer và xóa trắng ô nhập.
+            // TODO 1: Lay du lieu tu txtFullName, txtPhone, txtEmail, txtAddress.
+            // TODO 2: Tao doi tuong Customer.
+            // TODO 3: Goi customerService.Insert(c, out err) (kiem tra trong, SDT trung, Email hop le).
+            // TODO 4: Cap nhat lsvCustomer va xoa trang o nhap.
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            // TODO 1: Kiểm tra selectedCustomerId > 0.
-            // TODO 2: Tạo đối tượng Customer với CustomerID = selectedCustomerId.
-            // TODO 3: Gọi customerService.Update(c, out err).
-            // TODO 4: Cập nhật danh sách và hiện thông báo.
+            // TODO 1: Kiem tra selectedCustomerId > 0.
+            // TODO 2: Tao doi tuong Customer voi CustomerID = selectedCustomerId.
+            // TODO 3: Goi customerService.Update(c, out err).
+            // TODO 4: Cap nhat danh sach va hien thong bao.
         }
 
         private void btnClear_Click(object sender, EventArgs e)
         {
-            // TODO: Làm mới các ô nhập và đặt selectedCustomerId = 0.
+            // TODO: Lam moi cac o nhap va dat selectedCustomerId = 0.
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            // TODO: Gọi customerService.Search(txtSearch.Text) và hiển thị lên lsvCustomer.
+            // TODO: Goi customerService.Search(txtSearch.Text) va hien thi len lsvCustomer.
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            // TODO: Xóa từ khóa tìm kiếm và tải lại toàn bộ khách hàng.
+            // TODO: Xoa tu khoa tim kiem va tai lai toan bo khach hang.
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            // TODO: Gọi this.Close();
+            // TODO: Goi this.Close();
         }
     }
 }

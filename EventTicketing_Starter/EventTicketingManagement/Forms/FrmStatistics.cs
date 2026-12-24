@@ -7,35 +7,38 @@ using EventTicketingManagement.Services;
 namespace EventTicketingManagement.Forms
 {
     /// <summary>
-    /// Form Thống kê doanh thu và báo cáo (chỉ dành cho Admin).
-    /// Sinh viên tự hoàn thiện code theo Chương 6.9 của tài liệu hướng dẫn thực hành.
+    /// Form Thong ke doanh thu va bao cao (chi danh cho Admin).
+    /// Sinh vien tu hoan thien code theo Chuong 6.9 cua tai lieu huong dan thuc hanh.
     /// </summary>
     public partial class FrmStatistics : Form
     {
-        // TODO: Khai báo currentUser và statisticsService.
+        // TODO: Khai bao currentUser va statisticsService.
 
         public FrmStatistics()
         {
             InitializeComponent();
         }
 
-        // TODO: Viết thêm Constructor public FrmStatistics(User user) : this().
+        public FrmStatistics(User user) : this()
+        {
+            // TODO: Luu currentUser = user; khi thanh vien phu trach hoan thien FrmStatistics.
+        }
 
         private void FrmStatistics_Load(object sender, EventArgs e)
         {
-            // TODO 1: Kiểm tra quyền Admin (không phải Admin thì cảnh báo và đóng Form).
-            // TODO 2: Tạo các cột cho lsvRevenueByEvent.
-            // TODO 3: Gọi LoadStatistics() để tính toán và hiển thị 6 chỉ số tổng quan + bảng doanh thu từng sự kiện.
+            // TODO 1: Kiem tra quyen Admin (khong phai Admin thi canh bao va dong Form).
+            // TODO 2: Tao cac cot cho lsvRevenueByEvent.
+            // TODO 3: Goi LoadStatistics() de tinh toan va hien thi 6 chi so tong quan + bang doanh thu tung su kien.
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            // TODO: Gọi LoadStatistics() để cập nhật số liệu mới nhất từ SQL Server.
+            // TODO: Goi LoadStatistics() de cap nhat so lieu moi nhat tu SQL Server.
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            // TODO: Gọi this.Close();
+            // TODO: Goi this.Close();
         }
     }
 }
